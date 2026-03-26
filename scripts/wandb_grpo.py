@@ -29,6 +29,7 @@ def build_wandb_grpo_config(args) -> dict:
         "lora_alpha": args.lora_alpha,
         "lora_rank": args.lora_rank,
         "wandb_artifacts": args.wandb_artifacts,
+        "watch_model": args.watch_model,
         "seed": args.seed,
         "model_name": args.model_name,
         "model_size": args.model_size,

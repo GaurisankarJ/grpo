@@ -94,6 +94,7 @@ python -m scripts.grpo_train \
   --wandb_entity omega \
   --wandb_tags grpo \
   --no-wandb_artifacts \
+  --no-watch_model \
   --seed 42 \
   --model_name qwen_3_0.6b \
   --model_size 0.6B \
@@ -254,6 +255,11 @@ Boolean flags use `BooleanOptionalAction`, so you can pass either `--flag` or `-
   Meaning: upload dataset/checkpoint artifacts to W&B.  
   Default: `False`  
   Example: `--wandb_artifacts`
+
+- `--watch_model` / `--no-watch_model`  
+  Meaning: enable/disable `wandb.watch(...)` parameter/gradient hook logging.  
+  Default: `False`  
+  Example: `--watch_model`
 
 ### Model / tokenizer / data inputs
 

@@ -44,6 +44,7 @@ HYPERPARAMETERS = {
     # "wandb_entity": "omega",
     "wandb_tags": ["grpo"],
     "wandb_artifacts": False,
+    "watch_model": False,
     "seed": 42,
     "model_name": "qwen_3_0.6b",
     "model_size": "0.6B",
@@ -87,6 +88,7 @@ if __name__ == "__main__":
     wandb_entity = args.wandb_entity
     wandb_tags = args.wandb_tags
     wandb_artifacts = args.wandb_artifacts
+    watch_model = args.watch_model
     seed = args.seed
     model_name = args.model_name
     model_size = args.model_size
@@ -120,7 +122,8 @@ if __name__ == "__main__":
         total_params, trainable_params = count_params(model=model)
         wandb_logger.set_summary("model_total_params", int(total_params))
         wandb_logger.set_summary("model_trainable_params", int(trainable_params))
-        wandb_logger.watch_model(model=model, log_freq=max(freq_logs, 1))
+        if watch_model:
+            wandb_logger.watch_model(model=model, log_freq=max(freq_logs, 1))
 
         if lora:
             total_params = sum(p.numel() for p in model.parameters() if p.requires_grad)

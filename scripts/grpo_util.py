@@ -179,6 +179,12 @@ def parse_args(HYPERPARAMETERS: dict) -> argparse.Namespace:
         help="Enable Weights & Biases artifact uploads",
     )
     parser.add_argument(
+        "--watch_model",
+        action=argparse.BooleanOptionalAction,
+        default=HYPERPARAMETERS["watch_model"],
+        help="Enable Weights & Biases model watch hooks",
+    )
+    parser.add_argument(
         "--seed",
         type=int,
         default=HYPERPARAMETERS["seed"],

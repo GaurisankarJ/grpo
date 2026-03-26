@@ -41,6 +41,7 @@ def _default_args(**overrides):
         "wandb_entity": "omega",
         "wandb_tags": ["grpo"],
         "wandb_artifacts": False,
+        "watch_model": False,
         "seed": 42,
         "model_name": "qwen_3_0.6b",
         "model_size": "0.6B",
@@ -227,6 +228,7 @@ def run_grpo_train(monkeypatch):
         # `scripts.grpo_train` imports `grpo_util` as a top-level module.
         monkeypatch.setitem(sys.modules, "grpo_util", real_grpo_util)
         monkeypatch.setitem(sys.modules, "wandb_grpo", wandb_mod)
+        monkeypatch.setitem(sys.modules, "scripts.wandb_grpo", wandb_mod)
         monkeypatch.setitem(sys.modules, "data_preprocessing", data_mod)
         monkeypatch.setitem(sys.modules, "generate", generate_mod)
         monkeypatch.setitem(sys.modules, "parameter_efficient_fine_tuning", peft_mod)
@@ -296,3 +298,11 @@ def test_main_lora_path_applies_adapter_replacement(run_grpo_train):
     calls = run_grpo_train(lora=True, lora_rank=8, lora_alpha=32)
     assert calls["replace_lora_calls"] == 1
     assert calls["replace_lora_kwargs"] == {"rank": 8, "alpha": 32}
+
+
+def test_main_watch_model_flag_controls_wandb_watch(run_grpo_train):
+    calls_disabled = run_grpo_train(wandb=True, watch_model=False)
+    assert "wandb_watch" not in calls_disabled
+
+    calls_enabled = run_grpo_train(wandb=True, watch_model=True, freq_logs=7)
+    assert calls_enabled["wandb_watch"]["log_freq"] == 7
